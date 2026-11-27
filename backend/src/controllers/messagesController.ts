@@ -61,8 +61,6 @@ export async function startConversationHandler(
     }
 
     const message = typeof body.message === "string" ? body.message.trim() : "";
-    const replyToMessageId =
-      typeof body.replyToMessageId === "string" ? body.replyToMessageId.trim() : "";
     if (message) {
       await createMessage(conversation.id, req.user.id, message, null);
     }

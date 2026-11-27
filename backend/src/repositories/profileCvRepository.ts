@@ -1,3 +1,4 @@
+import type { QueryResultRow } from "pg";
 import { pool } from "../db/pool";
 
 export interface EducationRecord {
@@ -39,7 +40,7 @@ export interface ProfileCvPayload {
   skills: SkillRecord[];
 }
 
-async function safeQuery<T>(
+async function safeQuery<T extends QueryResultRow>(
   text: string,
   params: unknown[],
   fallback: T[] = []

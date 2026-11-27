@@ -146,16 +146,23 @@ and every decision is traceable.
 ## Local Development
 
 Backend:
-1. Start PostgreSQL:
+1. Start PostgreSQL 16 using Docker Compose:
    - `docker compose -f backend/docker/docker-compose.yml up -d`
+   - PostgreSQL is available at `127.0.0.1:5433`.
 2. Configure environment variables:
    - `cp backend/.env.example backend/.env`
-3. Apply database migrations (in order):
-   - `for f in backend/src/db/migrations/*.sql; do psql "$DATABASE_URL" -f "$f"; done`
-4. Install dependencies and run the API:
+   - Generate a session secret with `openssl rand -hex 32`.
+   - Replace the SESSION_SECRET placeholder in backend/.env.
+3. For a new database only, apply migrations in order:
+   - `for f in backend/src/db/migrations/*.sql; do docker exec -i magazine_postgres psql -U magazine -d magazine -v ON_ERROR_STOP=1 < "$f" || break; done`
+4. Install dependencies and build the API:
    - `cd backend`
-   - `npm install`
-   - `npm run dev`
+   - `npm ci`
+   - `npm run build`
+5. Start the API:
+   - `npm start`
+6. Verify the API:
+   - `curl http://localhost:3000/health`
 
 Frontend:
 1. Install dependencies:

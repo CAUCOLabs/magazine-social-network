@@ -256,7 +256,7 @@ export async function clearConversationForUser(
     [conversationId, userId]
   );
 
-  return result.rowCount;
+  return result.rowCount ?? 0;
 }
 
 export async function getConversationPeer(
